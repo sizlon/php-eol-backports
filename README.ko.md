@@ -30,7 +30,7 @@ PHP2Shell(CVE-2026-109618, CVE-2026-109619) 수정을 **공식 지원이 끝난 
 
 ```bash
 TAG=el7-php73-7.3.33-24.sizlon1 VR=7.3.33-24.sizlon1
-URL=https://github.com/ngenieer/php-eol-backports/releases/download/$TAG
+URL=https://github.com/sizlon/php-eol-backports/releases/download/$TAG
 mkdir -p ~/php-update && cd ~/php-update
 curl -fsSLO "$URL/SHA256SUMS"
 for p in $(rpm -qa 'php*' --qf '%{NAME}\n'); do
@@ -54,7 +54,7 @@ Ubuntu 18.04에서는 `TAG=deb-bionic-php7.2-7.2.34-66-sizlon1 X=7.2`를 쓰세�
 
 ```bash
 TAG=deb-buster-php7.3-7.3.33-35-sizlon1 X=7.3
-URL=https://github.com/ngenieer/php-eol-backports/releases/download/$TAG
+URL=https://github.com/sizlon/php-eol-backports/releases/download/$TAG
 mkdir -p ~/php-update && cd ~/php-update
 dpkg-query -W -f '${db:Status-Abbrev} ${Package} ${Version}\n' "php$X*" "libapache2-mod-php$X" "libphp$X-embed" 2>/dev/null \
   | awk '$1 == "ii" {print $2, $3}' > versions-before.txt
@@ -78,7 +78,7 @@ sudo systemctl restart php$X-fpm      # and/or apache2 when PHP runs as mod_php
 각 릴리스의 SHA256SUMS는 이 저장소에도 커밋되어 있어서, 릴리스 파일이 바뀌면 git 기록과 맞지 않게 됩니다:
 
 ```bash
-curl -fsSL "https://raw.githubusercontent.com/ngenieer/php-eol-backports/main/checksums/$TAG.sha256" | diff - SHA256SUMS && echo same
+curl -fsSL "https://raw.githubusercontent.com/sizlon/php-eol-backports/main/checksums/$TAG.sha256" | diff - SHA256SUMS && echo same
 ```
 
 ## 상태
@@ -136,7 +136,7 @@ curl -fsSL "https://raw.githubusercontent.com/ngenieer/php-eol-backports/main/ch
 php -i | grep 'Configure Command'
 # 2. 브랜치의 마지막 릴리스 소스(https://www.php.net/releases/)를 받아 패치 적용
 tar xf php-7.3.33.tar.gz
-git clone https://github.com/ngenieer/php-eol-backports
+git clone https://github.com/sizlon/php-eol-backports
 php-eol-backports/scripts/apply.sh php-7.3.33
 # 3. 같은 옵션으로 configure 후 make && make install, 모든 PHP 워커(php-fpm, Apache) 재시작
 ```

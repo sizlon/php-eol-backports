@@ -29,7 +29,7 @@ The packages are unsigned and not made by php.net, Remi or Sury. The steps below
 
 ```bash
 TAG=el7-php73-7.3.33-24.sizlon1 VR=7.3.33-24.sizlon1
-URL=https://github.com/ngenieer/php-eol-backports/releases/download/$TAG
+URL=https://github.com/sizlon/php-eol-backports/releases/download/$TAG
 mkdir -p ~/php-update && cd ~/php-update
 curl -fsSLO "$URL/SHA256SUMS"
 for p in $(rpm -qa 'php*' --qf '%{NAME}\n'); do
@@ -53,7 +53,7 @@ On Ubuntu 18.04 use `TAG=deb-bionic-php7.2-7.2.34-66-sizlon1 X=7.2`. These packa
 
 ```bash
 TAG=deb-buster-php7.3-7.3.33-35-sizlon1 X=7.3
-URL=https://github.com/ngenieer/php-eol-backports/releases/download/$TAG
+URL=https://github.com/sizlon/php-eol-backports/releases/download/$TAG
 mkdir -p ~/php-update && cd ~/php-update
 dpkg-query -W -f '${db:Status-Abbrev} ${Package} ${Version}\n' "php$X*" "libapache2-mod-php$X" "libphp$X-embed" 2>/dev/null \
   | awk '$1 == "ii" {print $2, $3}' > versions-before.txt
@@ -77,7 +77,7 @@ Roll back: `sudo apt install --allow-downgrades $(awk '{print $1"="$2}' versions
 Each release's SHA256SUMS is also committed to this repository, so a changed release asset would not match the git history:
 
 ```bash
-curl -fsSL "https://raw.githubusercontent.com/ngenieer/php-eol-backports/main/checksums/$TAG.sha256" | diff - SHA256SUMS && echo same
+curl -fsSL "https://raw.githubusercontent.com/sizlon/php-eol-backports/main/checksums/$TAG.sha256" | diff - SHA256SUMS && echo same
 ```
 
 ## Status
@@ -135,7 +135,7 @@ The patches are made for the last release of each branch: 7.3.33, 7.2.34, 7.1.33
 php -i | grep 'Configure Command'
 # 2. Get the source of the last release of your branch (https://www.php.net/releases/) and apply the patch
 tar xf php-7.3.33.tar.gz
-git clone https://github.com/ngenieer/php-eol-backports
+git clone https://github.com/sizlon/php-eol-backports
 php-eol-backports/scripts/apply.sh php-7.3.33
 # 3. Configure with the same options, then make && make install, and restart every PHP worker (php-fpm, Apache)
 ```
